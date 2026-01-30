@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>চট্টগ্রাম বস্তি উন্নয়ন সমিতি | CBUS</title>
+    <style>
+        /* বাংলা ফন্ট সেটআপ */
+        @import url('https://fonts.noonnu.cc/fonts/pre/BM-HANNA.woff2');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'BM HANNA', 'SolaimanLipi', 'Kalpurush', sans-serif;
+        }
+        
+        body {
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* হেডার স্টাইল */
+        .header {
+            background: linear-gradient(135deg, #2E7D32 0%, #388E3C 100%);
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+        
+        .logo {
+            width: 60px;
+            height: 60px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2E7D32;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .site-title h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+        
+        .site-title p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        /* নেভিগেশন */
+        .navbar {
+            background-color: #1B5E20;
+            padding: 0;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 0;
+        }
+        
+        .nav-menu li {
+            flex: 1;
+        }
+        
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            padding: 15px 0;
+            display: block;
+            text-align: center;
+            transition: background-color 0.3s;
+            border-right: 1px solid rgba(255,255,255,0.1);
+        }
+        
+        .nav-menu a:hover {
+            background-color: #4CAF50;
+        }
+        
+        .nav-menu li:last-child a {
+            border-right: none;
+        }
+        
+        /* হিরো সেকশন */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?ixlib=rb-1.2.1&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+        
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 30px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: #4CAF50;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .cta-button:hover {
+            background-color: #45a049;
+        }
+        
+        /* সার্ভিসেস সেকশন */
+        .services {
+            padding: 60px 0;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #2E7D32;
+            font-size: 2rem;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .service-icon {
+            font-size: 48px;
+            color: #4CAF50;
+            margin-bottom: 20px;
+        }
+        
+        .service-card h3 {
+            margin-bottom: 15px;
+            color: #2E7D32;
+        }
+        
+        /* স্ট্যাটস সেকশন */
+        .stats {
+            background-color: #2E7D32;
+            color: white;
+            padding: 60px 0;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: center;
+        }
+        
+        .stat-item h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        /* সদস্যতা ফর্ম */
+        .membership {
+            padding: 60px 0;
+            background-color: #f5f5f5;
+        }
+        
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .submit-btn {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            width: 100%;
+        }
+        
+        .submit-btn:hover {
+            background-color: #45a049;
+        }
+        
+        /* ফুটার */
+        .footer {
+            background-color: #1B5E20;
+            color: white;
+            padding: 40px 0 20px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 20px;
+            color: #81C784;
+        }
+        
+        .contact-info p {
+            margin-bottom: 10px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-icon {
+            color: white;
+            font-size: 24px;
+            transition: color 0.3s;
+        }
+        
+        .social-icon:hover {
+            color: #81C784;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        /* রেসপনসিভ ডিজাইন */
+        @media (max-width: 768px) {
+            .nav-menu {
+                flex-direction: column;
+            }
+            
+            .nav-menu li {
+                width: 100%;
+            }
+            
+            .nav-menu a {
+                border-right: none;
+                border-bottom: 1px solid rgba(255,255,255,0.1);
+            }
+            
+            .hero h2 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .form-container {
+                padding: 20px;
+            }
+        }
+        
+        /* বাটন এবং ইন্টারেক্টিভ এলিমেন্ট */
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            text-align: center;
+        }
+        
+        .btn:hover {
+            background-color: #45a049;
+        }
+        
+        /* কার্ড এনিমেশন */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate {
+            animation: fadeIn 0.8s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <!-- হেডার -->
+    <header class="header">
+        <div class="container">
+            <div class="logo-section">
+                <div class="logo">CBUS</div>
+                <div class="site-title">
+                    <h1>চট্টগ্রাম বস্তি উন্নয়ন সমিতি</h1>
+                    <p>বস্তিবাসীদের আর্থ-সামাজিক ক্ষমতায়নের প্ল্যাটফর্ম</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- নেভিগেশন -->
+    <nav class="navbar">
+        <div class="container">
+            <ul class="nav-menu">
+                <li><a href="#home">হোম</a></li>
+                <li><a href="#about">আমাদের সম্পর্কে</a></li>
+                <li><a href="#services">সেবাসমূহ</a></li>
+                <li><a href="#loans">ঋণ কার্যক্রম</a></li>
+                <li><a href="#savings">সঞ্চয় স্কিম</a></li>
+                <li><a href="#contact">যোগাযোগ</a></li>
+                <li><a href="#member">সদস্য হোন</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- হিরো সেকশন -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h2>সুবিধাবঞ্চিত মানুষের উন্নয়নে আমরা প্রতিশ্রুতিবদ্ধ</h2>
+            <p>আমরা চট্টগ্রামের বস্তিবাসীদের জন্য একটি টেকসই উন্নয়ন মডেল তৈরি করছি, যেখানে ঋণ, সঞ্চয়, প্রশিক্ষণ ও স্বাস্থ্য সেবা একই ছাতার নিচে</p>
+            <a href="#member" class="cta-button animate">সদস্য হোন এখনই</a>
+        </div>
+    </section>
+
+    <!-- সেবাসমূহ -->
+    <section class="services" id="services">
+        <div class="container">
+            <h2 class="section-title">আমাদের সেবাসমূহ</h2>
+            <div class="services-grid">
+                <div class="service-card animate">
+                    <div class="service-icon">💵</div>
+                    <h3>সুদমুক্ত ক্ষুদ্রঋণ</h3>
+                    <p>সুদমুক্ত ক্ষুদ্রঋণ ব্যবস্থা, শুধুমাত্র ২% প্রশাসনিক ফি। ব্যবসা শুরু বা সম্প্রসারণের জন্য উপযুক্ত।</p>
+                </div>
+                
+                <div class="service-card animate">
+                    <div class="service-icon">💰</div>
+                    <h3>মাসিক সঞ্চয় স্কিম</h3>
+                    <p>সুবিধাজনক মাসিক সঞ্চয় স্কিম, যেখানে আপনি জরুরী সময়ে আপনার সঞ্চয় ফেরত পাবেন।</p>
+                </div>
+                
+                <div class="service-card animate">
+                    <div class="service-icon">🏥</div>
+                    <h3>স্বাস্থ্য সেবা</h3>
+                    <p>মাসিক স্বাস্থ্য ক্যাম্প, বিনামূল্যে চিকিৎসা পরামর্শ ও প্রাথমিক চিকিৎসা সেবা।</p>
+                </div>
+                
+                <div class="service-card animate">
+                    <div class="service-icon">🎓</div>
+                    <h3>প্রশিক্ষণ কার্যক্রম</h3>
+                    <p>বৃত্তিমূলক প্রশিক্ষণ (সেলাই, কম্পিউটার, হস্তশিল্প) যার মাধ্যমে স্বাবলম্বী হওয়া সম্ভব।</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- পরিসংখ্যান -->
+    <section class="stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item animate">
+                    <h2>৩৫০+</h2>
+                    <p>সক্রিয় সদস্য</p>
+                </div>
+                
+                <div class="stat-item animate">
+                    <h2>১৫+ লক্ষ</h2>
+                    <p>ঋণ বিতরণ</p>
+                </div>
+                
+                <div class="stat-item animate">
+                    <h2>৯৫%</h2>
+                    <p>ঋণ আদায়ের হার</p>
+                </div>
+                
+                <div class="stat-item animate">
+                    <h2>১২০+</h2>
+                    <p>পরিবারে কর্মসংস্থান</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ঋণ ক্যালকুলেটর -->
+    <section class="services">
+        <div class="container">
+            <h2 class="section-title">ঋণ ক্যালকুলেটর</h2>
+            <div class="form-container animate">
+                <h3 style="text-align: center; margin-bottom: 30px; color: #2E7D32;">আপনার ঋণের কিস্তি হিসাব করুন</h3>
+                
+                <div class="form-group">
+                    <label for="loanAmount">ঋণের পরিমাণ (টাকায়):</label>
+                    <input type="range" id="loanAmount" min="5000" max="50000" step="1000" value="15000" class="form-control">
+                    <div style="display: flex; justify-content: space-between;">
+                        <span>৫,০০০ টাকা</span>
+                        <span id="amountValue">১৫,০০০ টাকা</span>
+                        <span>৫০,০০০ টাকা</span>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="loanTerm">ঋণের মেয়াদ (মাস):</label>
+                    <select id="loanTerm" class="form-control">
+                        <option value="3">৩ মাস</option>
+                        <option value="6" selected>৬ মাস</option>
+                        <option value="9">৯ মাস</option>
+                        <option value="12">১২ মাস</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <button onclick="calculateLoan()" class="submit-btn">হিসাব করুন</button>
+                </div>
+                
+                <div id="result" style="background-color: #f0f8f0; padding: 20px; border-radius: 5px; margin-top: 20px; display: none;">
+                    <h4 style="color: #2E7D32; margin-bottom: 15px;">ঋণের বিবরণ:</h4>
+                    <p>মাসিক কিস্তি: <strong id="monthlyInstallment">-</strong> টাকা</p>
+                    <p>মোট ফেরত: <strong id="totalRepayment">-</strong> টাকা</p>
+                    <p>প্রশাসনিক ফি: <strong id="adminFee">-</strong> টাকা</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- সদস্যতা ফর্ম -->
+    <section class="membership" id="member">
+        <div class="container">
+            <h2 class="section-title">সমিতির সদস্য হোন</h2>
+            <div class="form-container animate">
+                <form id="membershipForm">
+                    <div class="form-group">
+                        <label for="fullName">পূর্ণ নাম:</label>
+                        <input type="text" id="fullName" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">মোবাইল নম্বর:</label>
+                        <input type="tel" id="phone" class="form-control" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="address">ঠিকানা:</label>
+                        <textarea id="address" class="form-control" rows="3" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="occupation">পেশা:</label>
+                        <select id="occupation" class="form-control" required>
+                            <option value="">পেশা নির্বাচন করুন</option>
+                            <option value="small_business">ক্ষুদ্র ব্যবসা</option>
+                            <option value="day_labor">দিনমজুর</option>
+                            <option value="rickshaw">রিকশা/ভ্যান চালক</option>
+                            <option value="garments">গার্মেন্টস কর্মী</option>
+                            <option value="housewife">গৃহিণী</option>
+                            <option value="other">অন্যান্য</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="monthlyIncome">মাসিক আয় (আনুমানিক):</label>
+                        <select id="monthlyIncome" class="form-control" required>
+                            <option value="">আয় নির্বাচন করুন</option>
+                            <option value="5000-10000">৫,০০০ - ১০,০০০ টাকা</option>
+                            <option value="10000-15000">১০,০০০ - ১৫,০০০ টাকা</option>
+                            <option value="15000-20000">১৫,০০০ - ২০,০০০ টাকা</option>
+                            <option value="20000+">২০,০০০+ টাকা</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>সদস্যপদের ধরন:</label>
+                        <div style="margin-top: 10px;">
+                            <label style="display: block; margin-bottom: 10px;">
+                                <input type="radio" name="memberType" value="regular" checked>
+                                সাধারণ সদস্য (মাসিক ১০০ টাকা)
+                            </label>
+                            <label style="display: block;">
+                                <input type="radio" name="memberType" value="active">
+                                সক্রিয় সদস্য (মাসিক ২০০ টাকা, অতিরিক্ত সুবিধা সহ)
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <button type="submit" class="submit-btn">আবেদন জমা দিন</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ফুটার -->
+    <footer class="footer" id="contact">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>যোগাযোগ করুন</h3>
+                    <div class="contact-info">
+                        <p>📞 ০১৮১২-৩৪৫৬৭৮</p>
+                        <p>✉️ info@cbus-chittagong.org</p>
+                        <p>🏢 ১২৩/এ, বস্তি রোড, বাকলিয়া, চট্টগ্রাম</p>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>অফিস সময়</h3>
+                    <p>শনিবার - বৃহস্পতিবার: সকাল ৯টা - সন্ধ্যা ৬টা</p>
+                    <p>শুক্রবার: সকাল ৯টা - দুপুর ১২টা</p>
+                    <p>সাপ্তাহিক সভা: প্রতি শুক্রবার সন্ধ্যা ৭টা</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>আমাদের অনুসরণ করুন</h3>
+                    <div class="social-links">
+                        <a href="#" class="social-icon">📘</a>
+                        <a href="#" class="social-icon">📷</a>
+                        <a href="#" class="social-icon">📺</a>
+                        <a href="#" class="social-icon">💬</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>© ২০২৪ চট্টগ্রাম বস্তি উন্নয়ন সমিতি | সব অধিকার সংরক্ষিত</p>
+                <p>এই ওয়েবসাইটটি সুবিধাবঞ্চিত মানুষের জন্য নিবেদিত</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- জাভাস্ক্রিপ্ট -->
+    <script>
+        // ঋণ ক্যালকুলেটর
+        document.getElementById('loanAmount').addEventListener('input', function() {
+            document.getElementById('amountValue').textContent = this.value + ' টাকা';
+        });
+        
+        function calculateLoan() {
+            const amount = parseInt(document.getElementById('loanAmount').value);
+            const term = parseInt(document.getElementById('loanTerm').value);
+            
+            // সুদমুক্ত মডেল: শুধু ২% প্রশাসনিক ফি
+            const adminFee = amount * 0.02;
+            const totalRepayment = amount + adminFee;
+            const monthlyInstallment = totalRepayment / term;
+            
+            // ফলাফল দেখান
+            document.getElementById('monthlyInstallment').textContent = Math.round(monthlyInstallment);
+            document.getElementById('totalRepayment').textContent = Math.round(totalRepayment);
+            document.getElementById('adminFee').textContent = Math.round(adminFee);
+            
+            document.getElementById('result').style.display = 'block';
+            
+            // এনিমেশন
+            document.getElementById('result').classList.add('animate');
+        }
+        
+        // সদস্যতা ফর্ম
+        document.getElementById('membershipForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // সাধারণ ফর্ম ভ্যালিডেশন
+            const fullName = document.getElementById('fullName').value;
+            const phone = document.getElementById('phone').value;
+            
+            if (fullName.length < 3) {
+                alert('দয়া করে পূর্ণ নাম প্রদান করুন');
+                return;
+            }
+            
+            if (phone.length !== 11) {
+                alert('দয়া করে সঠিক মোবাইল নম্বর দিন (১১ ডিজিট)');
+                return;
+            }
+            
+            // ফর্ম সাবমিশন সফল
+            alert('ধন্যবাদ! আপনার আবেদনটি গৃহীত হয়েছে। আমরা শীঘ্রই আপনার সাথে যোগাযোগ করব।');
+            this.reset();
+        });
+        
+        // স্ক্রল এনিমেশন
+        const observerOptions = {
+            threshold: 0.1
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                }
+            });
+        }, observerOptions);
+        
+        // সব .animate ক্লাসের এলিমেন্টে এনিমেশন অ্যাড
+        document.querySelectorAll('.service-card, .stat-item, .form-container').forEach(el => {
+            observer.observe(el);
+        });
+        
+        // স্মুথ স্ক্রলিং
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // প্রাথমিক লোডে এনিমেশন
+        window.addEventListener('load', function() {
+            document.querySelectorAll('.animate').forEach(el => {
+                el.style.opacity = '0';
+                setTimeout(() => {
+                    el.style.opacity = '1';
+                }, 100);
+            });
+        });
+    </script>
+</body>
+</html>
